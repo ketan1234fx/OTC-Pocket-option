@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: otc-signal-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    plan: free
+
+    # ── Environment Variables ──────────────────────────────────────
+    # Set these in the Render dashboard under "Environment" tab.
+    # DO NOT paste your real tokens here — this file goes to GitHub.
+    envVars:
+      - key: BOT_TOKEN
+        sync: false          # Render will prompt you to set this securely
+
+      - key: CHAT_ID
+        sync: false          # Your Telegram chat/channel ID
+
+      - key: RENDER_URL
+        sync: false          # e.g. https://otc-signal-bot.onrender.com
+
+      - key: SCAN_INTERVAL_MINUTES
+        value: "5"           # Scan every 5 minutes
+
+      - key: MIN_SCORE
+        value: "78"          # Only send signals scoring 78+/100
+
+      - key: MAX_SIGNALS_PER_SCAN
+        value: "5"           # Max alerts per scan cycle
+
+      # ── Strategy toggles (set "false" to disable any strategy) ──
+      - key: ENABLE_PIN_BAR
+        value: "true"
+
+      - key: ENABLE_SR_CANDLE
+        value: "true"
+
+      - key: ENABLE_MACD_CROSS
+        value: "true"
+
+      - key: ENABLE_EMA_RSI
+        value: "true"
+
+      - key: ENABLE_BOLLINGER_BOUNCE
+        value: "true"
+
+      - key: ENABLE_STOCH_REVERSAL
+        value: "true"
